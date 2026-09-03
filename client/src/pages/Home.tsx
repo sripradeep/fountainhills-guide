@@ -34,6 +34,7 @@ const SAGUARO_LAKE_IMG = "https://upload.wikimedia.org/wikipedia/commons/thumb/0
 const OLD_TOWN_SCOTTSDALE_IMG = "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Scottsdale-Old_Town_Scottsdale-1.JPG/1280px-Scottsdale-Old_Town_Scottsdale-1.JPG";
 const TALIESIN_WEST_IMG = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/TaliesinWest03_gobeirne.jpg/1280px-TaliesinWest03_gobeirne.jpg";
 const SONORAN_DESERT_IMG = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Sonoran_Desert_Arizona.JPG/1280px-Sonoran_Desert_Arizona.JPG";
+const FOUR_PEAKS_IMG = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Four_Peaks%2C_Mazatzal_Mountains%2C_Arizona.jpg/1280px-Four_Peaks%2C_Mazatzal_Mountains%2C_Arizona.jpg";
 
 /* ─── Nav sections ───────────────────────────────────────────────────────── */
 const NAV_ITEMS = [
@@ -589,7 +590,7 @@ export default function Home() {
             link="https://www.fortmcdowellcasino.com"
           />
           <AttractionCard
-            img={MCDOWELL_IMG}
+            img={FOUR_PEAKS_IMG}
             title="Four Peaks & Tonto National Forest"
             distance="~45 min"
             description="The iconic four-pointed silhouette on the eastern horizon marks the Four Peaks Wilderness — home to popular hiking trails and the historic Four Peaks amethyst mine. Part of the vast Tonto National Forest."
