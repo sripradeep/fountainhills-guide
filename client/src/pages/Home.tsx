@@ -324,16 +324,16 @@ export default function Home() {
             </div>
             <div className="bg-copper/5 border border-copper/20 rounded-xl p-4 space-y-2">
               <p className="font-body text-sm text-foreground">
-                <strong className="text-copper">WiFi Network:</strong> <span className="italic text-muted-foreground">[add before sharing with guests]</span>
+                <strong className="text-copper">WiFi Network:</strong> <span className="italic text-muted-foreground">FH_Guest</span>
               </p>
               <p className="font-body text-sm text-foreground">
-                <strong className="text-copper">WiFi Password:</strong> <span className="italic text-muted-foreground">[add before sharing with guests]</span>
+                <strong className="text-copper">WiFi Password:</strong> <span className="italic text-muted-foreground">happygue$t55</span>
               </p>
               <p className="font-body text-sm text-foreground">
-                <strong className="text-copper">Check-in:</strong> <span className="italic text-muted-foreground">[time]</span> · <strong className="text-copper">Check-out:</strong> <span className="italic text-muted-foreground">[time]</span>
+                <strong className="text-copper">Check-in:</strong> <span className="italic text-muted-foreground">11:00 AM</span> · <strong className="text-copper">Check-out:</strong> <span className="italic text-muted-foreground">4:00 PM</span>
               </p>
               <p className="font-body text-sm text-foreground">
-                <strong className="text-copper">Entry:</strong> <span className="italic text-muted-foreground">[self check-in method / lockbox / smart lock code — add before sharing with guests]</span>
+                <strong className="text-copper">Entry:</strong> <span className="italic text-muted-foreground">smart lock code</span>
               </p>
             </div>
           </div>
