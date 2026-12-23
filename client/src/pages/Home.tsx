@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import {
   Droplets, MapPin, Utensils, Mountain, Flag, Wind, Landmark,
   Star, Phone, Clock, ExternalLink, ChevronDown, Menu, X, Home as HomeIcon,
-  Sparkles, TreePine, Sun, Moon
+  Sparkles, TreePine, Sun, Moon, Thermometer, Car, Trash2, ScrollText,
+  CigaretteOff, PawPrint, Users, LogOut, Package, BedDouble, Camera, Flame,
+  KeyRound, MessageSquare, CalendarClock
 } from "lucide-react";
 
 /* ─── Asset URLs ─────────────────────────────────────────────────────────── */
@@ -45,6 +47,7 @@ const NAV_ITEMS = [
   { id: "daytrips", label: "Day Trips" },
   { id: "dining", label: "Dining" },
   { id: "tips", label: "Guest Tips" },
+  { id: "rules", label: "House Rules" },
 ];
 
 /* ─── Fade-up hook ───────────────────────────────────────────────────────── */
@@ -182,6 +185,23 @@ function TipCard({ icon: Icon, title, body }: { icon: React.ElementType; title: 
   );
 }
 
+/* ─── How-to card (home info: hot tub, thermostat, parking, trash) ───────── */
+function HowToCard({ icon: Icon, title, children }: { icon: React.ElementType; title: string; children: React.ReactNode }) {
+  return (
+    <div className="bg-sand rounded-2xl border border-border p-6">
+      <div className="flex items-start gap-3">
+        <div className="w-8 h-8 rounded-full bg-copper/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <Icon size={15} className="text-copper" />
+        </div>
+        <div>
+          <h3 className="font-display text-xl font-semibold text-foreground mb-2">{title}</h3>
+          <div className="font-body text-sm text-muted-foreground leading-relaxed">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Main component ─────────────────────────────────────────────────────── */
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -306,16 +326,16 @@ export default function Home() {
             <h2 className="font-display text-3xl font-bold text-foreground mb-2">Heated Pool | Hot Tub | Mountain Views</h2>
             <p className="font-body text-sm text-copper font-bold uppercase tracking-widest mb-4">Primrose Palace · 15843 E Primrose Drive</p>
             <p className="font-body text-muted-foreground leading-relaxed mb-6">
-              A grand two-story desert home built for groups — vaulted ceilings, a stone fireplace, and an open loft overlooking the great room below. The chef's kitchen and long dining table anchor the main level, while the private backyard delivers a heated pool, a separate hot tub tucked behind its own fence, a covered patio lounge, a built-in grill, and cornhole under the desert sky. Five bedrooms and four bathrooms sleep up to twelve in comfort.
+              A grand two-story desert home built for groups — vaulted ceilings and an open loft overlooking the great room below. The chef's kitchen and long dining table anchor the main level, while the private backyard delivers a heated pool, a separate hot tub tucked behind its own fence, a covered patio lounge, a built-in grill, and cornhole under the desert sky. Five bedrooms and four bathrooms sleep up to twelve in comfort.
             </p>
             <div className="grid grid-cols-3 gap-3 mb-6">
               {[
                 { label: "Bedrooms", value: "5" },
                 { label: "Bathrooms", value: "4" },
                 { label: "Max Guests", value: "12" },
-                { label: "To Old Town Scottsdale", value: "~15 min" },
-                { label: "To Fountain Park", value: "~10 min" },
-                { label: "To Sky Harbor Airport", value: "~35 min" },
+                { label: "To Old Town Scottsdale", value: "~30 min" },
+                { label: "To Fountain Park", value: "~5 min" },
+                { label: "To Sky Harbor Airport", value: "~40 min" },
               ].map(({ label, value }) => (
                 <div key={label} className="bg-sand rounded-lg p-3 text-center">
                   <p className="font-body text-xs text-muted-foreground uppercase tracking-wide">{label}</p>
@@ -323,6 +343,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <p className="font-body text-xs text-muted-foreground italic -mt-3 mb-6">Drive times are estimates without traffic.</p>
             <div className="bg-copper/5 border border-copper/20 rounded-xl p-4 space-y-2">
               <p className="font-body text-sm text-foreground">
                 <strong className="text-copper">WiFi Network:</strong> <span className="italic text-muted-foreground">FH_Guest</span>
@@ -331,10 +352,13 @@ export default function Home() {
                 <strong className="text-copper">WiFi Password:</strong> <span className="italic text-muted-foreground">happygue$t55</span>
               </p>
               <p className="font-body text-sm text-foreground">
-                <strong className="text-copper">Check-in:</strong> <span className="italic text-muted-foreground">11:00 AM</span> · <strong className="text-copper">Check-out:</strong> <span className="italic text-muted-foreground">4:00 PM</span>
+                <strong className="text-copper">Check-in:</strong> <span className="italic text-muted-foreground">after 4:00 PM</span> · <strong className="text-copper">Check-out:</strong> <span className="italic text-muted-foreground">by 11:00 AM</span>
               </p>
               <p className="font-body text-sm text-foreground">
                 <strong className="text-copper">Entry:</strong> <span className="italic text-muted-foreground">smart lock code</span>
+              </p>
+              <p className="font-body text-sm text-foreground">
+                <strong className="text-copper">Lockbox:</strong> <span className="italic text-muted-foreground">at the front of the house on the right side, attached to the outdoor water faucet</span>
               </p>
             </div>
           </div>
@@ -346,7 +370,7 @@ export default function Home() {
                 <p className="font-body text-xs text-muted-foreground text-center">Chef's kitchen + wine fridge</p>
               </div>
               <div>
-                <img src={LIVING_FIREPLACE_IMG} alt="Great room with fireplace" className="w-full h-36 object-cover rounded-xl mb-1" />
+                <img src={LIVING_FIREPLACE_IMG} alt="Two-story great room" className="w-full h-36 object-cover rounded-xl mb-1" />
                 <p className="font-body text-xs text-muted-foreground text-center">Two-story great room</p>
               </div>
               <div>
@@ -361,7 +385,7 @@ export default function Home() {
             <div className="bg-white rounded-xl border border-border p-4">
               <p className="font-body text-xs font-bold text-copper uppercase tracking-wide mb-2">Amenities Highlights</p>
               <div className="grid grid-cols-2 gap-1">
-                {["Heated pool","Private hot tub","Mountain views","Built-in BBQ grill","Cornhole & yard games","Stone fireplace","Chef's kitchen + wine fridge","Primary suite wet bar","Dual-vanity bathrooms","Smart TVs throughout","Hardwood floors","High-speed WiFi"].map(a => (
+                {["Heated pool","Private hot tub","Mountain views","Built-in BBQ grill","Cornhole & yard games","Chef's kitchen + wine fridge","Primary suite wet bar","Dual-vanity bathrooms","Smart TVs throughout","Hardwood floors","High-speed WiFi"].map(a => (
                   <div key={a} className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0" />
                     <span className="font-body text-xs text-muted-foreground">{a}</span>
@@ -401,10 +425,35 @@ export default function Home() {
             <div>
               <h3 className="font-display text-xl font-semibold text-foreground mb-2">Pool &amp; Hot Tub</h3>
               <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                The heated pool and hot tub sit behind their own fenced gate — please keep it latched around children. Pool heat and hot tub settings are noted on the equipment panel; reach out if you'd like the pool warmed up before you arrive. No lifeguard on duty — please swim responsibly.
+                The heated pool and hot tub sit behind their own fenced gate — please keep it latched around children. Pool heat and hot tub settings are noted on the equipment panel; reach out if you'd like the pool warmed up before you arrive. Pool heating is $50 per day and needs 48 hours' notice. No lifeguard on duty — please swim responsibly.
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Home how-tos */}
+        <div className="mt-6 grid md:grid-cols-2 gap-6">
+          <HowToCard icon={Droplets} title="Using the Hot Tub">
+            <ol className="list-decimal pl-5 space-y-1">
+              <li>Take the cover off. Please don't stand or sit on it.</li>
+              <li>Check the water temperature on the topside panel.</li>
+              <li>Press the Jets button to turn the jets on or off.</li>
+              <li>Rinse off in the shower before getting in.</li>
+              <li>No glass in or near the hot tub, and please supervise kids.</li>
+              <li>Keep sessions to about 15–20 minutes when the water is hot.</li>
+              <li>Put the cover back on when you're done.</li>
+            </ol>
+            <p className="mt-3">If the water looks cloudy or it isn't heating, just text us.</p>
+          </HowToCard>
+          <HowToCard icon={Thermometer} title="Thermostat">
+            <p>The home has a Honeywell thermostat. Use the up and down arrows to set the temperature, and the Mode button to choose Heat, Cool or Auto.</p>
+          </HowToCard>
+          <HowToCard icon={Car} title="Parking">
+            <p>There are 3 covered spots plus room for 4 more cars, and the garage is available to guests. The driveway is steep, so low cars may scrape — take it slowly.</p>
+          </HowToCard>
+          <HowToCard icon={Trash2} title="Trash">
+            <p>Our team takes the bins to the road, so you just need to use the bins. There's no recycling here, so everything goes in the trash bins.</p>
+          </HowToCard>
         </div>
       </Section>
 
@@ -424,7 +473,7 @@ export default function Home() {
               The Town's<br /><em className="text-gold">Namesake Landmark</em>
             </h2>
             <p className="font-body text-white/80 max-w-2xl mx-auto leading-relaxed">
-              Fountain Hills was built around one extraordinary feature: a fountain that once ranked the tallest in the world. It's still the centerpiece of daily life here — and it's only a 10-minute drive from your door.
+              Fountain Hills was built around one extraordinary feature: a fountain that once ranked the tallest in the world. It's still the centerpiece of daily life here — and it's only about a 5-minute drive from your door.
             </p>
             <div className="section-divider mt-4" style={{ background: "linear-gradient(to right, transparent, oklch(0.80 0.13 85), transparent)" }} />
           </div>
@@ -560,7 +609,7 @@ export default function Home() {
           <AttractionCard
             img={OLD_TOWN_SCOTTSDALE_IMG}
             title="Old Town Scottsdale"
-            distance="~15 min"
+            distance="~30 min"
             description="Galleries, boutique shopping, rooftop bars, and the Scottsdale Waterfront — Fountain Hills' glamorous next-door neighbor. The Thursday ArtWalk and Scottsdale Fashion Square are both easy evening trips."
             tags={["Nightlife", "Galleries", "Shopping", "Dining"]}
             link="https://www.oldtownscottsdale.org"
@@ -627,7 +676,7 @@ export default function Home() {
           </div>
           <div className="bg-white rounded-2xl border border-border p-6">
             <h3 className="font-display text-xl font-semibold text-foreground mb-1">Worth the Drive</h3>
-            <p className="font-body text-xs text-muted-foreground mb-4">Scottsdale &amp; the Salt River area, ~15–25 minutes away</p>
+            <p className="font-body text-xs text-muted-foreground mb-4">Scottsdale &amp; the Salt River area, ~15–30 minutes away</p>
             {[
               { name: "Old Town Scottsdale restaurants", type: "Everything", note: "From rooftop cocktail bars to James Beard-nominated tasting menus — Scottsdale's dining scene is one of the Valley's best." },
               { name: "We-Ko-Pa / Fort McDowell dining", type: "Casino & Resort", note: "Multiple dining options at Fort McDowell Casino, a short drive down Fort McDowell Rd." },
@@ -657,13 +706,13 @@ export default function Home() {
           <h3 className="font-display text-xl font-semibold text-foreground mb-4 text-center">Distance Reference</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { place: "Fountain Park", dist: "~10 min drive" },
-              { place: "Old Town Scottsdale", dist: "~15 min drive" },
+              { place: "Fountain Park", dist: "~5 min drive" },
+              { place: "Old Town Scottsdale", dist: "~30 min drive" },
               { place: "Taliesin West", dist: "~20 min drive" },
               { place: "McDowell Mountain Regional Park", dist: "~10 min drive" },
               { place: "Fort McDowell Casino", dist: "~15 min drive" },
               { place: "Saguaro Lake", dist: "~25 min drive" },
-              { place: "Sky Harbor Airport", dist: "~35 min drive" },
+              { place: "Sky Harbor Airport", dist: "~40 min drive" },
               { place: "Four Peaks Wilderness", dist: "~45 min drive" },
             ].map(({ place, dist }) => (
               <div key={place} className="text-center p-3 bg-sand rounded-lg">
@@ -671,6 +720,59 @@ export default function Home() {
                 <p className="font-display text-sm font-semibold text-copper mt-1">{dist}</p>
               </div>
             ))}
+          </div>
+          <p className="font-body text-xs text-muted-foreground italic text-center mt-4">Drive times are estimates without traffic.</p>
+        </div>
+      </Section>
+
+      {/* ── House Rules ── */}
+      <Section id="rules">
+        <SectionHeading icon={ScrollText} title="House Rules" subtitle="A few simple guidelines so everyone enjoys Primrose Palace — and so it stays lovely for the next guests too." />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+          {[
+            { icon: CigaretteOff, title: "Smoking", body: "No smoking or vaping inside the home or on the patios. Smoking is allowed elsewhere outside." },
+            { icon: Users, title: "Visitors", body: "Visitors are welcome as long as the total number of people stays within the maximum guest count. No events or parties." },
+            { icon: PawPrint, title: "Pets", body: "Pets are welcome with a pet fee. No approval is needed within the pet limit; if you'd like to bring more pets, please reach out first. Pets may never be left alone in the home." },
+            { icon: Flame, title: "Fireplace", body: "Please don't use the fireplace." },
+            { icon: CalendarClock, title: "Early Check-in", body: "Early check-in is free, subject to availability. Just ask." },
+            { icon: Clock, title: "Late Check-out", body: "Late check-out usually isn't possible, but if the next night is free, you're welcome to book it." },
+            { icon: Package, title: "Supplies", body: "We provide a starter supply of household essentials, toiletries, coffee and basic cooking staples. Pantry foods such as rice and pasta aren't provided." },
+            { icon: BedDouble, title: "Spare Bedding", body: "Spare bedding is in the closets or in nearby storage benches or coffee tables." },
+            { icon: Camera, title: "Cameras", body: "Exterior cameras overlook the driveway, plus doorbell cameras." },
+            { icon: KeyRound, title: "Lost Items", body: "If you leave something behind, we'll gladly mail it back. Just send us a prepaid UPS label." },
+          ].map(tip => <TipCard key={tip.title} {...tip} />)}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="bg-white rounded-2xl border border-border p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-copper/10 flex items-center justify-center">
+                <LogOut size={18} className="text-copper" />
+              </div>
+              <h3 className="font-display text-xl font-semibold text-foreground">Check-out Steps</h3>
+            </div>
+            <p className="font-body text-sm text-muted-foreground mb-3">Check-out is by 11:00 AM. Before you go:</p>
+            <ol className="font-body text-sm text-muted-foreground leading-relaxed list-decimal pl-5 space-y-1">
+              <li>Leave beds and used towels where they are.</li>
+              <li>Put used dishes in the dishwasher.</li>
+              <li>Turn off the lights.</li>
+              <li>Lock all doors and windows.</li>
+            </ol>
+          </div>
+          <div className="bg-dusk text-white rounded-2xl p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                <MessageSquare size={18} className="text-gold" />
+              </div>
+              <h3 className="font-display text-xl font-semibold">Questions? Text Us</h3>
+            </div>
+            <p className="font-body text-sm text-white/75 leading-relaxed mb-4">
+              Texting is the quickest way to reach us — we're happy to help with anything during your stay.
+            </p>
+            <a href="sms:+15619077476"
+              className="inline-flex items-center gap-2 bg-copper hover:bg-copper-dark text-white font-body font-bold px-6 py-3 rounded-full transition-all duration-200">
+              <Phone size={16} /> Text Veedu: (561) 907-7476
+            </a>
           </div>
         </div>
       </Section>
@@ -685,6 +787,7 @@ export default function Home() {
           <p className="font-body text-sm text-white/60 max-w-lg mx-auto leading-relaxed mb-6">
             We hope this guide helps you make the most of your stay. Turn on the pool lights, look up at the stars, and enjoy the desert.
           </p>
+          <p className="font-display text-lg text-gold mb-6">Enjoy your stay! — Veedu</p>
           <div className="flex flex-wrap justify-center gap-4 text-xs font-body text-white/50">
             <a href="https://www.experiencefountainhills.org" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Experience Fountain Hills</a>
             <span>·</span>
