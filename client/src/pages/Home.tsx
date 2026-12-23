@@ -737,7 +737,7 @@ export default function Home() {
             { icon: CalendarClock, title: "Early Check-in", body: "Early check-in is free, subject to availability. Just ask." },
             { icon: Clock, title: "Late Check-out", body: "Late check-out usually isn't possible, but if the next night is free, you're welcome to book it." },
             { icon: Package, title: "Supplies", body: "We provide a starter supply of household essentials, toiletries, coffee and basic cooking staples. Pantry foods such as rice and pasta aren't provided." },
-            { icon: BedDouble, title: "Spare Bedding", body: "Spare bedding is in the closets or in nearby storage benches or coffee tables. All sofa beds are queen size." },
+            { icon: BedDouble, title: "Spare Bedding", body: "Spare bedding is in the closets or in nearby storage benches or coffee tables." },
             { icon: Camera, title: "Cameras", body: "Exterior cameras overlook the driveway, plus doorbell cameras." },
             { icon: KeyRound, title: "Lost Items", body: "If you leave something behind, we'll gladly mail it back. Just send us a prepaid UPS label." },
           ].map(tip => <TipCard key={tip.title} {...tip} />)}
