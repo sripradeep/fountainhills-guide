@@ -871,6 +871,18 @@ export const DRIVE_PLACES: DrivePlace[] = [
  },
  {
   "id": 71,
+  "name": "Verde River at Needle Rock",
+  "cat": "Outdoors",
+  "kind": "River picnic area",
+  "address": "Needle Rock Day Use Area, FR 20 off Rio Verde Dr",
+  "note": "Quiet riverside picnic and birding spot; Tonto Pass required, day use only.",
+  "lat": 33.76751,
+  "lng": -111.66906,
+  "mins": 40,
+  "miles": 14.7
+ },
+ {
+  "id": 72,
   "name": "Pinnacle Peak Trail",
   "cat": "Hikes",
   "kind": "Hike · Moderate · 4 mi",
@@ -882,7 +894,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 21.9
  },
  {
-  "id": 72,
+  "id": 73,
   "name": "Salt River Tubing",
   "cat": "Outdoors",
   "kind": "River tubing (seasonal)",
@@ -894,7 +906,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 25.4
  },
  {
-  "id": 73,
+  "id": 74,
   "name": "Phoenix Sky Harbor Airport",
   "cat": "Essentials",
   "kind": "Airport",
@@ -906,7 +918,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 27.3
  },
  {
-  "id": 74,
+  "id": 75,
   "name": "Usery Mountain Regional Park",
   "cat": "Hikes",
   "kind": "County park · 3 hikes",
@@ -918,7 +930,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 27.5
  },
  {
-  "id": 75,
+  "id": 76,
   "name": "Tom's Thumb",
   "cat": "Hikes",
   "kind": "Hike · Hard · 4 mi",
@@ -930,7 +942,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 24.1
  },
  {
-  "id": 76,
+  "id": 77,
   "name": "Heard Museum",
   "cat": "Sights",
   "kind": "Museum",
@@ -942,7 +954,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 32.4
  },
  {
-  "id": 77,
+  "id": 78,
   "name": "Salt River wild horses (Coon Bluff and Phon D Sutton)",
   "cat": "Sights",
   "kind": "Wild horse viewing",
@@ -954,7 +966,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 28.6
  },
  {
-  "id": 78,
+  "id": 79,
   "name": "Superstition Mountain Museum",
   "cat": "Sights",
   "kind": "Museum",
@@ -966,7 +978,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 33.8
  },
  {
-  "id": 79,
+  "id": 80,
   "name": "Goldfield Ghost Town",
   "cat": "Sights",
   "kind": "Ghost town",
@@ -978,7 +990,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 34.5
  },
  {
-  "id": 80,
+  "id": 81,
   "name": "Lost Dutchman State Park",
   "cat": "Hikes",
   "kind": "State park · 2 hikes",
@@ -990,7 +1002,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "miles": 35.2
  },
  {
-  "id": 81,
+  "id": 82,
   "name": "Tortilla Flat",
   "cat": "Outdoors",
   "kind": "Historic stage stop",

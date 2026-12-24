@@ -341,7 +341,7 @@ export const THING_GROUPS: { title: string; sub: string; items: Thing[] }[] = [
       { name: "Salt River Tubing", mins: 40, seasonal: true, address: "9200 N Bush Hwy, Mesa, AZ 85215", note: "Classic summer float with shuttle; not operating in winter.", hours: "Seasonal, about late April to late September", booking: "Online passes recommended", price: "$" },
       { name: "Bartlett Lake Marina", address: "Bartlett Lake Marina, end of Bartlett Dam Rd, Tonto National Forest, AZ", note: "Boat and jet ski rentals on a quieter lake; call to confirm availability in winter.", hours: "Busy season starts about April; call (602) 316-3378", booking: "Yes for rentals", price: "$$$" },
       { name: "Tortilla Flat", mins: 75, address: "1 Main St, Tortilla Flat, AZ 85190", note: "Old stage stop on the Apache Trail with saloon, store and ice cream; open even while Canyon Lake is drawn down.", hours: "Generally 9 or 10am to 5 or 6pm; check site", booking: "No", price: "$" },
-      { name: "Verde River at Needle Rock", address: "Needle Rock Day Use Area, FR 20 off Rio Verde Dr, Tonto National Forest, AZ", note: "Quiet riverside picnic and birding spot; Tonto Pass required, day use only.", hours: "Day use; check seasonal bald eagle closures (Dec 1–Jun 30)", booking: "No (Tonto Pass)", price: "$" },
+      { name: "Verde River at Needle Rock", mins: 40, address: "Needle Rock Day Use Area, FR 20 off Rio Verde Dr, Tonto National Forest, AZ", note: "Quiet riverside picnic and birding spot; Tonto Pass required, day use only.", hours: "Day use; check seasonal bald eagle closures (Dec 1–Jun 30)", booking: "No (Tonto Pass)", price: "$" },
     ],
   },
   {
