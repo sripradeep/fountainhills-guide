@@ -1,0 +1,15 @@
+{
+  "name": "Primrose Palace Guide",
+  "short_name": "Primrose Guide",
+  "description": "Guest guide for 15843 E Primrose Dr, Fountain Hills, AZ: WiFi, house how-tos, the fountain, golf, day trips and dining.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF4ED",
+  "theme_color": "#C25500",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
