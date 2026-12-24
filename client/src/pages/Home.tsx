@@ -563,7 +563,7 @@ export default function Home() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { icon: Mountain, title: "In-Town Hiking", body: "Fountain Hills' own McDowell Mountain Preserve trailheads offer quick desert hikes without a drive. For bigger terrain, McDowell Mountain Regional Park is about 10 minutes away." },
+            { icon: Mountain, title: "In-Town Hiking", body: "Fountain Hills' own McDowell Mountain Preserve trailheads offer quick desert hikes without a drive. For bigger terrain, McDowell Mountain Regional Park is about 15 minutes away." },
             { icon: Droplets, title: "Saguaro Lake & Salt River", body: "Kayak, paddleboard, or boat on Saguaro Lake, or float the Lower Salt River — both part of the Tonto National Forest lakes chain, roughly 25–30 minutes from the house." },
             { icon: Star, title: "Stargazing at Home", body: "Skip the drive — Fountain Hills' Dark Sky Community status means the pool deck and hot tub are already a solid spot for stargazing on a clear night." },
             { icon: Sun, title: "Best Time to Visit", body: "October through April brings the most comfortable hiking and pool weather. Summer days are hot (June–Aug), but mornings and evenings by the pool stay pleasant." },
@@ -625,7 +625,7 @@ export default function Home() {
           <AttractionCard
             img={SAGUARO_LAKE_IMG}
             title="Saguaro Lake"
-            distance="~25 min"
+            distance="~30 min"
             description="Boat, kayak, or paddleboard on this scenic lake in the Tonto National Forest, ringed by saguaro-studded cliffs. The marina rents watercraft, and the Salt River nearby is popular for float trips."
             tags={["Boating", "Kayaking", "Lake Day"]}
             link="https://www.fs.usda.gov/detail/tonto"
@@ -649,7 +649,7 @@ export default function Home() {
           <AttractionCard
             img={MCDOWELL_IMG}
             title="McDowell Mountain Regional Park"
-            distance="~10 min"
+            distance="~15 min"
             description="21,000+ acres of Sonoran desert trails right next door — hiking, mountain biking, horseback riding, and some of the best stargazing near Phoenix."
             tags={["Hiking", "Mountain Biking", "Stargazing"]}
             link="https://www.experiencefountainhills.org/p/about/regional-park"
@@ -697,7 +697,7 @@ export default function Home() {
             { icon: Sun, title: "Best Time to Visit", body: "October–April offers the most comfortable weather for hiking and golf. Summer (June–August) is hot during the day but pool- and hot-tub-perfect in the evenings." },
             { icon: Moon, title: "Dark Sky Nights", body: "Fountain Hills is a certified International Dark Sky Community — turn off patio lights on a clear night for excellent stargazing right from the backyard." },
             { icon: Wind, title: "Book Balloon Flights Early", body: "Hot air balloon rides depend on calm morning winds and are sometimes rescheduled. Book early in your stay so there's room to reschedule if needed." },
-            { icon: Phone, title: "Emergency Contacts", body: "Fountain Hills Marshal's Office (non-emergency): 480-837-8971 · HonorHealth Scottsdale Shea Medical Center: ~15 min away. Wildlife note: javelina, coyotes, and rattlesnakes are present in the desert — keep a respectful distance." },
+            { icon: Phone, title: "Emergency Contacts", body: "Fountain Hills Marshal's Office (non-emergency): 480-837-8971 · HonorHealth Scottsdale Shea Medical Center: ~20 min away. Wildlife note: javelina, coyotes, and rattlesnakes are present in the desert — keep a respectful distance." },
           ].map(tip => <TipCard key={tip.title} {...tip} />)}
         </div>
 
@@ -709,9 +709,9 @@ export default function Home() {
               { place: "Fountain Park", dist: "~5 min drive" },
               { place: "Old Town Scottsdale", dist: "~30 min drive" },
               { place: "Taliesin West", dist: "~20 min drive" },
-              { place: "McDowell Mountain Regional Park", dist: "~10 min drive" },
+              { place: "McDowell Mountain Regional Park", dist: "~15 min drive" },
               { place: "Fort McDowell Casino", dist: "~15 min drive" },
-              { place: "Saguaro Lake", dist: "~25 min drive" },
+              { place: "Saguaro Lake", dist: "~30 min drive" },
               { place: "Sky Harbor Airport", dist: "~40 min drive" },
               { place: "Four Peaks Wilderness", dist: "~45 min drive" },
             ].map(({ place, dist }) => (
