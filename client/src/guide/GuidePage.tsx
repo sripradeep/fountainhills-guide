@@ -10,6 +10,7 @@ import {
   useAppManifest, useHashJump, useRetractingHeader, useSearchShortcut,
 } from "@/components/GuestTools";
 import * as C from "./content";
+import DriveMap from "./DriveMap";
 
 const HOWTO_ICONS: Record<C.HowTo["icon"], ReactNode> = {
   pool: <Waves />,
@@ -355,6 +356,8 @@ export default function GuidePage() {
               <b>Parking:</b> {C.PARKING}
             </p>
           </div>
+
+          <DriveMap />
 
           <div className="section-head" id="howto" style={{ marginBottom: 24 }}>
             <h3 style={{ fontSize: "1.3rem" }}>Around the House</h3>
