@@ -2,8 +2,9 @@
  * header, hero, House Essentials card, then Your Stay and the area sections. */
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
-  ArrowRight, Car, Clock, Lock, Download, Droplets, ExternalLink, Flag, Home as HomeIcon, Key, MapPin, MessageCircle, Moon,
-  Mountain, Navigation, Route, ScrollText, Share, Sparkles, Star, Thermometer, Trash2, Utensils, Waves, Wifi, Wind, X,
+  ArrowRight, Car, Clock, Compass, Dog, Footprints, Lock, Download, Droplets, ExternalLink, Home as HomeIcon, Info, Key, MapPin,
+  MessageCircle, Moon, Mountain, Navigation, Route, ScrollText, Share, Sparkles, Star, Thermometer, Ticket, Trash2, Utensils, Waves,
+  Wifi, Wind, X,
 } from "lucide-react";
 import {
   CardLink, HOST_PHONE, HOST_SMS, SearchButton, SearchOverlay, canSaveToHomeScreen, copyText, isIOS, slugify,
@@ -22,8 +23,9 @@ const HOWTO_ICONS: Record<C.HowTo["icon"], ReactNode> = {
 const NAV: [string, string][] = [
   ["fountain", "The Fountain"],
   ["outdoors", "Outdoors"],
-  ["golf", "Golf"],
-  ["daytrips", "Day Trips"],
+  ["hikes", "Hikes"],
+  ["things", "Things to Do"],
+  ["daytrips", "Trips & Drives"],
   ["dining", "Dining"],
   ["tips", "Guest Tips"],
   ["rules", "House Rules"],
@@ -125,6 +127,111 @@ function ListCard({ id, cat, title, kicker, children, boost }: { id: string; cat
       <h4>{title}</h4>
       {children}
     </div>
+  );
+}
+
+const mapsUrl = (q: string) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const shortAddr = (a: string) => a.replace(/,\s*AZ\s*\d{5}$/, "");
+
+function MapLink({ q, children = "Map" }: { q: string; children?: ReactNode }) {
+  return (
+    <a href={mapsUrl(q)} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+function EatCard({ d }: { d: C.Eat }) {
+  return (
+    <ListCard id={"dining-" + slugify(d.name)} cat="Dining" title={d.name} kicker={[d.type, d.price].filter(Boolean).join(" · ")}>
+      <p>{d.note}</p>
+      <p className="meta">
+        <MapPin />
+        <span>
+          {d.area && <>{d.area} · </>}
+          {d.mins !== undefined && <>~{d.mins} min drive · </>}
+          <MapLink q={d.address} />
+        </span>
+      </p>
+      {d.tags && d.tags.length > 0 && (
+        <div className="tags card-tags">
+          {d.tags.map(t => (
+            <span className="tag" key={t}>
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
+    </ListCard>
+  );
+}
+
+function HikeCard({ h }: { h: C.Hike }) {
+  const kicker = [h.difficulty, `${h.miles} mi ${h.route}`, h.gain ? `${h.gain.toLocaleString("en-US")} ft gain` : ""].filter(Boolean).join(" · ");
+  return (
+    <ListCard id={"hike-" + slugify(h.name)} cat="Hikes" title={h.name} kicker={kicker}>
+      <p>{h.note}</p>
+      <p className="meta">
+        <MapPin />
+        <span>
+          <MapLink q={`${h.trailhead}, ${h.address}`}>{h.trailhead}</MapLink>
+          {h.mins !== undefined && <> · ~{h.mins} min drive</>}
+        </span>
+      </p>
+      <p className="meta">
+        <Ticket />
+        <span>{h.fee}</span>
+      </p>
+      <p className="meta">
+        <Dog />
+        <span>{h.dogs}</span>
+      </p>
+      <p className="note">{h.season}</p>
+    </ListCard>
+  );
+}
+
+function ThingCard({ t, cat }: { t: C.Thing; cat: string }) {
+  const kicker = [t.seasonal ? "Seasonal" : "", t.mins !== undefined ? `~${t.mins} min drive` : "", t.price].filter(Boolean).join(" · ");
+  return (
+    <ListCard id={"thing-" + slugify(t.name)} cat={cat} title={t.name} kicker={kicker}>
+      <p>{t.note}</p>
+      <p className="meta">
+        <Clock />
+        <span>{t.hours}</span>
+      </p>
+      <p className="meta">
+        <Ticket />
+        <span>Booking: {t.booking}</span>
+      </p>
+      <p className="meta">
+        <MapPin />
+        <MapLink q={t.address}>{shortAddr(t.address)}</MapLink>
+      </p>
+    </ListCard>
+  );
+}
+
+function DriveCard({ d }: { d: C.ScenicDrive }) {
+  return (
+    <ListCard id={"drive-" + slugify(d.name)} cat="Scenic Drives" title={d.name} kicker={`About ${d.miles} mi · ${d.time}`}>
+      <p>{d.highlights}</p>
+      <p className="meta">
+        <Route />
+        <span>{d.route}</span>
+      </p>
+      <p className="meta">
+        <Car />
+        <span>{d.road}</span>
+      </p>
+      <p className="meta">
+        <Info />
+        <span>
+          <b>Now:</b> {d.status}
+        </span>
+      </p>
+      <p className="note">Best: {d.season}</p>
+    </ListCard>
   );
 }
 
@@ -435,12 +542,45 @@ export default function GuidePage() {
         </div>
       </section>
 
-      {/* ── Golf & ballooning ── */}
-      <section id="golf" className="section alt">
+      {/* ── Hikes ── */}
+      <section id="hikes" className="section alt">
         <div className="wrap">
-          <SectionHead icon={<Flag />} kicker="Tee Times & Sunrise Flights" title="Golf &" accent="Ballooning" lede={C.GOLF_LEDE} />
-          <div className="list-group">
+          <SectionHead icon={<Footprints />} kicker="Trails Near The House" title="Desert" accent="Hikes" lede={C.HIKES_LEDE} />
+          <TipBox title="Before You Hike" icon={<Info />} id="hikes-before-you-hike" cat="Hikes">
+            {C.HIKE_TIP}
+          </TipBox>
+          {C.HIKE_GROUPS.map(g => (
+            <div className="list-group" key={g.title} id={"hikes-" + slugify(g.title)}>
+              <h3>{g.title}</h3>
+              <p>{g.sub}</p>
+              <div className="rules-grid">
+                {g.items.map(h => (
+                  <HikeCard key={h.name} h={h} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Things to do (with golf & ballooning) ── */}
+      <section id="things" className="section">
+        <div className="wrap">
+          <SectionHead icon={<Compass />} kicker="Get Out & Explore" title="Things" accent="To Do" lede={C.THINGS_LEDE} />
+          {C.THING_GROUPS.map(g => (
+            <div className="list-group" key={g.title} id={"things-" + slugify(g.title)}>
+              <h3>{g.title}</h3>
+              <p>{g.sub}</p>
+              <div className="rules-grid">
+                {g.items.map(t => (
+                  <ThingCard key={t.name} t={t} cat="Things to Do" />
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="list-group" id="golf">
             <h3>Desert Golf Courses</h3>
+            <p className="list-intro">{C.GOLF_LEDE}</p>
             <div className="rules-grid">
               {C.GOLF_COURSES.map(g => (
                 <ListCard key={g.name} id={"golf-" + slugify(g.name)} cat="Golf" title={g.name} kicker={g.note}>
@@ -449,7 +589,7 @@ export default function GuidePage() {
               ))}
             </div>
           </div>
-          <div className="list-group">
+          <div className="list-group" id="ballooning">
             <h3>Sunrise Hot Air Ballooning</h3>
             <p className="list-intro">{C.BALLOON_INTRO}</p>
             <TipBox title="Book Ahead" icon={<Wind />} id="golf-balloon-book-ahead" cat="Ballooning">
@@ -467,30 +607,37 @@ export default function GuidePage() {
       </section>
 
       {/* ── Day trips ── */}
-      <section id="daytrips" className="section">
+      <section id="daytrips" className="section alt">
         <div className="wrap">
-          <SectionHead icon={<MapPin />} kicker="Worth The Drive" title="Day" accent="Trips" lede={C.DAYTRIPS_LEDE} />
+          <SectionHead icon={<MapPin />} kicker="Worth The Drive" title="Day Trips &" accent="Scenic Drives" lede={C.DAYTRIPS_LEDE} />
           <div className="card-grid">
             {C.DAYTRIPS.map(a => (
               <AttractionCard key={a.title} a={a} prefix="trip" cat="Day Trips" />
             ))}
           </div>
+          <div className="list-group" id="drives" style={{ marginTop: 48 }}>
+            <h3>Scenic Drives</h3>
+            <p className="list-intro">{C.DRIVES_LEDE}</p>
+            <div className="rules-grid">
+              {C.DRIVES.map(d => (
+                <DriveCard key={d.name} d={d} />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── Dining ── */}
-      <section id="dining" className="section alt">
+      <section id="dining" className="section">
         <div className="wrap">
           <SectionHead icon={<Utensils />} kicker="Eat & Drink" title="Local" accent="Dining" lede={C.DINING_LEDE} />
           {C.DINING_GROUPS.map(g => (
-            <div className="list-group" key={g.title}>
+            <div className="list-group" key={g.title} id={"dining-group-" + slugify(g.title)}>
               <h3>{g.title}</h3>
               <p>{g.sub}</p>
               <div className="rules-grid">
                 {g.items.map(d => (
-                  <ListCard key={d.name} id={"dining-" + slugify(d.name)} cat="Dining" title={d.name} kicker={d.type}>
-                    <p>{d.note}</p>
-                  </ListCard>
+                  <EatCard key={d.name} d={d} />
                 ))}
               </div>
             </div>
@@ -499,7 +646,7 @@ export default function GuidePage() {
       </section>
 
       {/* ── Guest tips ── */}
-      <section id="tips" className="section">
+      <section id="tips" className="section alt">
         <div className="wrap">
           <SectionHead icon={<Sparkles />} kicker="Before You Go" title="Guest" accent="Tips" lede={C.TIPS_LEDE} />
           <div className="rules-grid">
@@ -513,7 +660,7 @@ export default function GuidePage() {
       </section>
 
       {/* ── House rules ── */}
-      <section id="rules" className="section alt">
+      <section id="rules" className="section">
         <div className="wrap">
           <SectionHead icon={<ScrollText />} kicker="Good To Know" title="House" accent="Rules" lede={C.RULES_LEDE} />
           <div className="rules-grid">
@@ -545,7 +692,7 @@ export default function GuidePage() {
       </section>
 
       {/* ── Distances ── */}
-      <section id="distances" className="section">
+      <section id="distances" className="section alt">
         <div className="wrap">
           <SectionHead icon={<Route />} kicker="Getting Around" title="Distance" accent="Reference" />
           <div className="distance-grid" id="distance-reference" data-search-title="Distance Reference" data-search-cat="Distances">
